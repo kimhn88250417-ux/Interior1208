@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>실내건축산업기사 기출문제 CBT</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: #1e3a8a;
+      --success: #4ade80;
+      --success-soft: #14532d;
+      --danger: #f87171;
+      --danger-soft: #7f1d1d;
+      --warn: #fbbf24;
+      --warn-soft: #78350f;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-danger { color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); }
+
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 60px;
+      padding: 0 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: all 0.15s ease;
+    }
+    .stat-box.clickable {
+      cursor: pointer;
+    }
+    .stat-box.clickable:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .stat-box.active-wrong {
+      border: 2px solid var(--danger);
+      background: var(--danger-soft);
+    }
+    .stat-box.active-bookmark {
+      border: 2px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .stat-box.active-all {
+      border: 2px solid var(--primary);
+    }
+    .stat-box.active-unsolved {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 19px; font-weight: 800; margin-top: 2px; }
+    .stat-val.green { color: var(--success); }
+    .stat-val.red { color: var(--danger); }
+    .stat-val.blue { color: var(--primary); }
+
+    .progress-bar-wrap {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .filter-group select, .filter-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .filter-group select:focus, .filter-group input:focus { border-color: var(--primary); }
+
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.subj { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .badge.dup { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+
+    .q-num-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; line-height: 1.65; }
+    .q-num { color: var(--primary); font-weight: 800; margin-right: 6px; }
+    .q-extra { margin-top: 10px; }
+    .q-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+      cursor: zoom-in;
+      background: #fff;
+      padding: 4px;
+    }
+
+    .choices { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.14s;
+      line-height: 1.55;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .choice-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-btn.selected .choice-num { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .choice-btn.correct { border-color: var(--success); background: var(--success-soft); }
+    .choice-btn.correct .choice-num { background: var(--success); border-color: var(--success); color: #fff; }
+    .choice-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .choice-btn.wrong .choice-num { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 15px 17px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.7;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-title { font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .exp-empty { color: var(--muted); font-style: italic; }
+
+    .cbt-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Mock Exam Layout */
+    .mock-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .mock-layout { grid-template-columns: 1fr; }
+    }
+    .omr-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 78px;
+    }
+    .omr-timer {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .omr-timer.urgent {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tab-count:empty { display: none; }
+    .btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Pass / Fail & Mock History Styles */
+    .pass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .pass-pill.pass {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+    .pass-pill.fail {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    .fail-reason-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .history-header-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .history-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .history-date-group {
+      margin-bottom: 18px;
+    }
+    .history-date-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 4px 4px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .history-item {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .history-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .history-item.legacy { cursor: default; }
+    .history-item.legacy:hover { border-color: var(--border); transform: none; }
+    .history-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .history-item-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .history-date-code {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .history-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .history-score-summary {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .history-subj-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .subj-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .subj-chip.fail-subj {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .history-item-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .review-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .review-filter-bar {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn.active-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn.active-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .result-score-card.fail-subj {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .badge.is-correct-badge {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+    .badge.is-wrong-badge {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .recent-hist-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      transition: all 0.14s ease;
+    }
+    .recent-hist-row.clickable { cursor: pointer; }
+    .recent-hist-row.clickable:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .omr-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 10px 0 5px;
+    }
+    .omr-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .omr-cell {
+      padding: 5px 2px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .omr-cell.current { outline: 2px solid var(--primary); }
+    .omr-cell.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .omr-cell.is-correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .omr-cell.is-wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .result-banner {
+      padding: 20px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border: 2px solid var(--border);
+      text-align: center;
+    }
+    .result-banner.pass { background: var(--success-soft); border-color: var(--success); }
+    .result-banner.fail { background: var(--danger-soft); border-color: var(--danger); }
+    .result-scores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .result-score-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 780px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 7px;
+    }
+    .num-cell {
+      padding: 7px 4px;
+      text-align: center;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .num-cell.current { outline: 2.5px solid var(--primary); }
+    .num-cell.is-correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .num-cell.is-wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .num-cell.is-bookmarked::after { content: "★"; font-size: 10px; margin-left: 2px; color: var(--warn); }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    #imgModal img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .q-card { padding: 16px; }
+      .q-num-title { font-size: 15.5px; }
+      .choice-btn { font-size: 14px; padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">실내건축산업기사</span>
+      <div>
+        <h1>2016~2020 기출문제 CBT</h1>
+        <div class="brand-sub" id="metaSubtitle">로딩 중...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnNavGrid">📋 문제 번호표</button>
+      <button class="btn" id="btnDarkMode">🌙 다크모드</button>
+      <button class="btn" id="btnBackup" title="풀이 기록·북마크·모의고사 기록·마지막 위치 백업">💾 백업</button>
+      <label class="btn" style="cursor:pointer;" title="백업 파일(.json) 불러오기">
+        📂 복원
+        <input type="file" id="cbtBackupFileInput" accept=".json" style="display:none;" />
+      </label>
+      <button class="btn btn-danger" id="btnReset">🔄 기록 초기화</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Stats & Filters -->
+  <div class="panel" id="topPanel">
+    <div class="stats-grid">
+      <div class="stat-box clickable" id="statBoxAll" title="클릭하여 전체 문제 보기">
+        <div class="stat-label">📋 전체 / 필터 문제</div>
+        <div class="stat-val blue" id="statFiltered">0</div>
+      </div>
+      <div class="stat-box" id="statBoxSolved">
+        <div class="stat-label" id="statSolvedLabel">누적 풀이 완료</div>
+        <div class="stat-val" id="statSolved">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">정답 / 정답률</div>
+        <div class="stat-val"><span id="statCorrect" style="color:var(--success)">0</span> <span style="font-size:13px; color:var(--muted);">(<span id="statAcc">0%</span>)</span></div>
+      </div>
+      <div class="stat-box clickable" id="statBoxWrong" title="클릭하여 오답 문제만 모아보기">
+        <div class="stat-label" style="color:var(--danger);">❌ 오답 노트 (눌러서 보기)</div>
+        <div class="stat-val red" id="statWrong">0</div>
+      </div>
+      <div class="stat-box clickable" id="statBoxBookmark" title="클릭하여 북마크한 문제만 모아보기">
+        <div class="stat-label" style="color:#d97706;">★ 북마크 (눌러서 보기)</div>
+        <div class="stat-val" style="color:#d97706;" id="statBookmark">0</div>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+
+    <div class="filters-row" id="filtersRow">
+      <div class="filter-group">
+        <label>과목 선택 (3과목)</label>
+        <select id="filterSubject">
+          <option value="ALL">전체 과목 (1,100문항)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>연도 선택</label>
+        <select id="filterYear">
+          <option value="ALL">전체 연도 (2016~2020)</option>
+          <option value="2020">2020년</option>
+          <option value="2019">2019년</option>
+          <option value="2018">2018년</option>
+          <option value="2017">2017년</option>
+          <option value="2016">2016년</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>풀이 상태</label>
+        <select id="filterStatus">
+          <option value="ALL">모든 문제</option>
+          <option value="UNSOLVED">안 푼 문제만</option>
+          <option value="WRONG">틀린 문제만 (오답노트)</option>
+          <option value="BOOKMARK">북마크한 문제만 (★)</option>
+          <option value="HAS_EXP">해설 있는 문제만</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>정렬 순서</label>
+        <select id="filterSort">
+          <option value="NEWEST">최신순 (2020 → 2016)</option>
+          <option value="OLDEST">과거순 (2016 → 2020)</option>
+          <option value="SHUFFLE">랜덤 섞기</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>키워드 검색</label>
+        <input type="text" id="filterSearch" placeholder="문제 또는 해설 검색..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode Bar -->
+  <div class="mode-bar">
+    <div class="mode-tabs">
+      <button class="btn active" id="modeSingleBtn">🎯 한 문제씩 풀기</button>
+      <button class="btn" id="modeListBtn">📄 전체 리스트 보기</button>
+      <button class="btn" id="modeMockBtn">📝 60문제 모의고사</button>
+      <button class="btn" id="modeHistoryBtn">📂 친 모의고사 다시보기 <span class="tab-count" id="historyTabCount"></span></button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn" id="btnToggleAllAns" style="display:none;">👁️ 전체 정답/해설 보이기</button>
+      <button class="btn" id="btnReshuffle" style="display:none;">🎲 다시 섞기</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="quizContainer"></div>
+
+  <div class="kbd-hint" id="kbdHint">
+    💡 단축키: 숫자키 <b>1~4</b> 선택 · <b>← / →</b> 이전/다음 문제 · <b>Space</b> 정답/해설 보기
+  </div>
+</div>
+
+<!-- Number Grid Modal -->
+<div class="modal-backdrop" id="gridModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span>문제 번호표 (총 <span id="gridTotalCount">0</span>문항)</span>
+      <button class="btn" id="btnCloseGrid">닫기 ✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="num-grid" id="numGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Image Zoom Modal -->
+<div class="modal-backdrop" id="imgModal" onclick="this.classList.remove('open')">
+  <img id="zoomedImg" src="" alt="확대 이미지" />
+</div>
+
+<script src="questions.js"></script>
+<script>
+(function() {
+  const DATA = window.CBT_DATA;
+  if (!DATA || !DATA.questions) {
+    document.getElementById("quizContainer").innerHTML = "<div class='panel'>questions.js 데이터를 불러오지 못했습니다.</div>";
+    return;
+  }
+
+  const SUBJECTS = DATA.meta.subjects || [
+    "1. 실내디자인 계획",
+    "2. 실내디자인 시공 및 재료",
+    "3. 실내디자인 환경"
+  ];
+  const MOCK_DURATION_SEC = 90 * 60; // 1시간 30분 (90분 = 5400초)
+  const MOCK_PER_SUBJECT = 20;       // 1, 2, 3과목 각 20문항 = 총 60문항
+  const MOCK_PASS_SUBJECT_MIN = 40;  // 과목당 과락 기준: 40점 미만
+  const MOCK_PASS_AVG_MIN = 60;      // 전 과목 평균 합격 기준: 60점 이상
+  const QUESTIONS_BY_ID = new Map(DATA.questions.map(q => [q.id, q]));
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDateCode(ts) {
+    const d = new Date(ts);
+    const yy = String(d.getFullYear()).slice(-2);
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${yy}${mm}${dd}`;
+  }
+
+  function formatTimeClock(ts) {
+    const d = new Date(ts);
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mi = String(d.getMinutes()).padStart(2, "0");
+    const ss = String(d.getSeconds()).padStart(2, "0");
+    return `${hh}:${mi}:${ss}`;
+  }
+
+  function formatDateFull(ts) {
+    const d = new Date(ts);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const days = ["일", "월", "화", "수", "목", "금", "토"];
+    return `${yyyy}.${mm}.${dd} (${days[d.getDay()]})`;
+  }
+
+  function formatScore(val) {
+    const rounded = Math.round((Number(val) || 0) * 10) / 10;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  }
+
+  function formatElapsed(sec) {
+    if (typeof sec !== "number" || sec < 0 || Number.isNaN(sec)) return "";
+    const s = Math.floor(sec);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    if (h > 0) return `${h}시간 ${m}분 ${r}초`;
+    if (m > 0) return `${m}분 ${r}초`;
+    return `${r}초`;
+  }
+
+  function normalizeMockHistory(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map((h, idx) => {
+      const item = Object.assign({}, h);
+      if (!item.id) {
+        item.id = `legacy_${idx}_${item.timestamp || String(item.date || idx).replace(/\s+/g, "_")}`;
+      }
+      return item;
+    });
+  }
+
+  function parseRecordTimestamp(str) {
+    if (!str) return null;
+    const s = String(str).trim();
+    const ko = s.match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*(오전|오후)?\s*(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?/);
+    if (ko) {
+      const y = Number(ko[1]);
+      const mo = Number(ko[2]) - 1;
+      const d = Number(ko[3]);
+      let hh = Number(ko[5]);
+      const mi = Number(ko[6]);
+      const ss = ko[7] ? Number(ko[7]) : 0;
+      if (ko[4] === "오후" && hh < 12) hh += 12;
+      if (ko[4] === "오전" && hh === 12) hh = 0;
+      const dt = new Date(y, mo, d, hh, mi, ss);
+      if (!Number.isNaN(dt.getTime())) return dt.getTime();
+    }
+    const parsed = Date.parse(s);
+    return Number.isNaN(parsed) ? null : parsed;
+  }
+
+  function getRecordMeta(h) {
+    let ts = typeof h.timestamp === "number" ? h.timestamp : null;
+    if (!ts && h.date) {
+      ts = parseRecordTimestamp(h.date);
+    }
+    const dateCode = h.dateCode || (ts ? formatDateCode(ts) : (h.date || "날짜 기록"));
+    const timeText = h.timeText || (ts ? formatTimeClock(ts) : "");
+    const dateFull = ts ? formatDateFull(ts) : (h.date || "");
+    const hasDetails = Array.isArray(h.questionIds) && h.questionIds.length > 0;
+    const total = hasDetails ? h.questionIds.length : (SUBJECTS.length * MOCK_PER_SUBJECT);
+    const correct = typeof h.correct === "number" ? h.correct : 0;
+    const wrong = typeof h.wrong === "number" ? h.wrong : Math.max(0, total - correct);
+    return { ts, dateCode, timeText, dateFull, hasDetails, total, correct, wrong };
+  }
+
+  function resolveRecordQuestions(h) {
+    if (!h || !Array.isArray(h.questionIds)) return [];
+    return h.questionIds.map(id => QUESTIONS_BY_ID.get(Number(id))).filter(Boolean);
+  }
+
+  function evaluateMock(questions, userAns) {
+    let totalCorrect = 0;
+    const subjScores = SUBJECTS.map((s, sIdx) => {
+      const start = sIdx * MOCK_PER_SUBJECT;
+      const end = Math.min(questions.length, (sIdx + 1) * MOCK_PER_SUBJECT);
+      const total = Math.max(0, end - start);
+      let correct = 0;
+      for (let i = start; i < end; i++) {
+        if (questions[i] && Number(userAns[i]) === questions[i].answer) {
+          correct++;
+        }
+      }
+      totalCorrect += correct;
+      const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+      return {
+        subject: s,
+        correct,
+        total,
+        score,
+        isFail: score < MOCK_PASS_SUBJECT_MIN
+      };
+    });
+
+    const totalQ = questions.length || (SUBJECTS.length * MOCK_PER_SUBJECT);
+    const exactAvg = subjScores.length > 0
+      ? subjScores.reduce((acc, s) => acc + s.score, 0) / subjScores.length
+      : (totalCorrect / totalQ) * 100;
+    const avg = Math.round(exactAvg * 10) / 10;
+    const hasFailSubj = subjScores.some(s => s.isFail);
+    const passed = exactAvg >= MOCK_PASS_AVG_MIN && !hasFailSubj;
+
+    return {
+      subjScores,
+      totalCorrect,
+      totalWrong: totalQ - totalCorrect,
+      totalQuestions: totalQ,
+      exactAvg,
+      avg,
+      hasFailSubj,
+      passed
+    };
+  }
+
+  const STORAGE_KEY = "silnae_cbt_progress_v1";
+  const STORAGE_BACKUP_KEY = "silnae_cbt_progress_v1_backup";
+  const CAN_SYNC_SERVER = location.protocol === "http:" || location.protocol === "https:";
+  let state = {
+    answers: {},
+    bookmarks: {},
+    mockHistory: [],
+    dark: false,
+    updatedAt: 0,
+    lastPos: null
+  };
+
+  try {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw || raw === "{}") {
+      const backupRaw = localStorage.getItem(STORAGE_BACKUP_KEY);
+      if (backupRaw && backupRaw !== "{}") {
+        raw = backupRaw;
+        localStorage.setItem(STORAGE_KEY, backupRaw);
+      }
+    }
+    const saved = JSON.parse(raw || "{}");
+    if (saved.answers) state.answers = saved.answers;
+    if (saved.bookmarks) state.bookmarks = saved.bookmarks;
+    if (saved.mockHistory) state.mockHistory = normalizeMockHistory(saved.mockHistory);
+    if (saved.dark) state.dark = true;
+    if (typeof saved.updatedAt === "number") state.updatedAt = saved.updatedAt;
+    if (saved.lastPos && typeof saved.lastPos === "object") state.lastPos = saved.lastPos;
+  } catch (e) {}
+
+  function pushStateToServer() {
+    if (!CAN_SYNC_SERVER) return;
+    fetch("/api/state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state),
+      keepalive: true
+    }).catch(() => {});
+  }
+
+  function saveState() {
+    state.updatedAt = Date.now();
+    const serialized = JSON.stringify(state);
+    localStorage.setItem(STORAGE_KEY, serialized);
+    if (Object.keys(state.answers).length > 0 || Object.keys(state.bookmarks).length > 0 || state.mockHistory.length > 0) {
+      localStorage.setItem(STORAGE_BACKUP_KEY, serialized);
+    }
+    pushStateToServer();
+  }
+
+  async function syncFromServer(isInitial = false) {
+    if (!CAN_SYNC_SERVER) return;
+    try {
+      const res = await fetch("/api/state?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const remote = await res.json();
+      if (!remote || typeof remote !== "object") return;
+
+      const remoteHasData =
+        (remote.answers && Object.keys(remote.answers).length > 0) ||
+        (remote.bookmarks && Object.keys(remote.bookmarks).length > 0) ||
+        (Array.isArray(remote.mockHistory) && remote.mockHistory.length > 0) ||
+        typeof remote.updatedAt === "number";
+
+      const localHasData =
+        Object.keys(state.answers).length > 0 ||
+        Object.keys(state.bookmarks).length > 0 ||
+        state.mockHistory.length > 0;
+
+      if (isInitial && !remoteHasData && localHasData) {
+        if (!state.updatedAt) state.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        pushStateToServer();
+        return;
+      }
+
+      const remoteUpdatedAt = typeof remote.updatedAt === "number" ? remote.updatedAt : (remoteHasData ? 1 : 0);
+      if (remoteUpdatedAt > (state.updatedAt || 0)) {
+        state.answers = Object.assign({}, state.answers, remote.answers || {});
+        state.bookmarks = Object.assign({}, state.bookmarks, remote.bookmarks || {});
+        if (Array.isArray(remote.mockHistory) && remote.mockHistory.length >= state.mockHistory.length) {
+          state.mockHistory = normalizeMockHistory(remote.mockHistory);
+        }
+        state.dark = !!remote.dark;
+        if (remote.lastPos && typeof remote.lastPos === "object") state.lastPos = remote.lastPos;
+        state.updatedAt = remoteUpdatedAt;
+        document.body.classList.toggle("dark", state.dark);
+        const serialized = JSON.stringify(state);
+        localStorage.setItem(STORAGE_KEY, serialized);
+        localStorage.setItem(STORAGE_BACKUP_KEY, serialized);
+        applyFilters(true);
+      }
+    } catch (e) {}
+  }
+
+  if (state.dark) document.body.classList.add("dark");
+
+  const m = DATA.meta;
+  document.getElementById("metaSubtitle").textContent =
+    `총 ${m.totalRaw.toLocaleString()}문항 중 중복 ${m.duplicatesRemoved}문항 제거 → ${m.totalUnique.toLocaleString()}문항 (해설 ${m.withExplanation}개)`;
+
+  const subjSelect = document.getElementById("filterSubject");
+  SUBJECTS.forEach(s => {
+    const cnt = DATA.questions.filter(q => q.subject === s).length;
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = `${s} (${cnt}문항)`;
+    subjSelect.appendChild(opt);
+  });
+
+  // App runtime state
+  let mode = "single"; // 'single' | 'list' | 'mock' | 'history'
+  let filtered = [];
+  let currentIdx = 0;
+  let listPage = 1;
+  const LIST_PAGE_SIZE = 30;
+  let showAllAnsInList = false;
+  let revealedSingle = {};
+
+  // Mock exam state
+  let mock = {
+    active: false,
+    submitted: false,
+    questions: [],
+    userAns: {},      // { [index]: 1..4 }
+    currentIdx: 0,
+    secondsLeft: MOCK_DURATION_SEC,
+    submittedRecordId: null,
+    timerId: null,
+    reviewFilter: "all",   // 'all' | 'wrong' | 'correct'
+    reviewViewType: "omr"  // 'omr' | 'list'
+  };
+
+  // Saved mock exam history review state
+  let historyReview = {
+    selectedId: null,
+    listFilter: "all",     // 'all' | 'pass' | 'fail'
+    filter: "all",         // 'all' | 'wrong' | 'correct'
+    viewType: "omr",       // 'omr' | 'list'
+    currentIdx: 0
+  };
+
+  const quizContainer = document.getElementById("quizContainer");
+  const filterSubject = document.getElementById("filterSubject");
+  const filterYear = document.getElementById("filterYear");
+  const filterStatus = document.getElementById("filterStatus");
+  const filterSort = document.getElementById("filterSort");
+  const filterSearch = document.getElementById("filterSearch");
+
+  function stripHtml(html) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html || "";
+    return (tmp.textContent || tmp.innerText || "").toLowerCase();
+  }
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function applyFilters(keepIndex = false) {
+    const subj = filterSubject.value;
+    const yr = filterYear.value;
+    const st = filterStatus.value;
+    const sort = filterSort.value;
+    const kw = filterSearch.value.trim().toLowerCase();
+
+    let list = DATA.questions.filter(q => {
+      if (subj !== "ALL" && q.subject !== subj) return false;
+      if (yr !== "ALL" && q.year !== yr && !(q.appearances || []).some(a => a.startsWith(yr))) return false;
+      if (st === "UNSOLVED" && state.answers[q.id]) return false;
+      if (st === "WRONG" && (!state.answers[q.id] || state.answers[q.id] === q.answer)) return false;
+      if (st === "BOOKMARK" && !state.bookmarks[q.id]) return false;
+      if (st === "HAS_EXP" && !q.explanation) return false;
+      if (kw) {
+        const hay = stripHtml(q.question) + " " + q.choices.map(stripHtml).join(" ") + " " + stripHtml(q.explanation);
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    if (sort === "OLDEST") list = list.slice().reverse();
+    else if (sort === "SHUFFLE") list = shuffleArr(list);
+
+    filtered = list;
+    if (!keepIndex) {
+      currentIdx = 0;
+      listPage = 1;
+    } else if (currentIdx >= filtered.length) {
+      currentIdx = Math.max(0, filtered.length - 1);
+    }
+
+    const isPracticeMode = (mode !== "mock" && mode !== "history");
+    document.getElementById("btnReshuffle").style.display = (isPracticeMode && sort === "SHUFFLE") ? "inline-flex" : "none";
+    updateStats();
+    render();
+  }
+
+  function updateStats() {
+    const total = DATA.questions.length;
+    let solved = 0, correct = 0, wrong = 0, bm = 0;
+    for (const q of DATA.questions) {
+      const a = state.answers[q.id];
+      if (a) {
+        solved++;
+        if (a === q.answer) correct++;
+        else wrong++;
+      }
+      if (state.bookmarks[q.id]) bm++;
+    }
+    const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+    const unsolved = Math.max(0, total - solved);
+    document.getElementById("statFiltered").textContent = filtered.length.toLocaleString();
+    document.getElementById("statSolved").textContent = `${solved.toLocaleString()} / ${total.toLocaleString()}`;
+    document.getElementById("statCorrect").textContent = correct.toLocaleString();
+    document.getElementById("statWrong").textContent = wrong.toLocaleString();
+    document.getElementById("statAcc").textContent = `${acc}%`;
+    document.getElementById("statBookmark").textContent = bm.toLocaleString();
+    document.getElementById("progressFill").style.width = `${Math.round((solved / total) * 100)}%`;
+
+    const histBadge = document.getElementById("historyTabCount");
+    if (histBadge) {
+      histBadge.textContent = state.mockHistory.length > 0 ? String(state.mockHistory.length) : "";
+    }
+
+    const stVal = filterStatus.value;
+    const isPracticeMode = (mode !== "mock" && mode !== "history");
+    const boxAll = document.getElementById("statBoxAll");
+    const boxSolved = document.getElementById("statBoxSolved");
+    const solvedLabel = document.getElementById("statSolvedLabel");
+    const boxWrong = document.getElementById("statBoxWrong");
+    const boxBm = document.getElementById("statBoxBookmark");
+    if (boxAll) boxAll.classList.toggle("active-all", isPracticeMode && stVal === "ALL");
+    if (boxSolved && solvedLabel) {
+      const canClickUnsolved = unsolved > 0 || (isPracticeMode && stVal === "UNSOLVED");
+      boxSolved.classList.toggle("clickable", canClickUnsolved);
+      boxSolved.classList.toggle("active-unsolved", isPracticeMode && stVal === "UNSOLVED");
+      if (unsolved > 0) {
+        solvedLabel.innerHTML = `📝 누적 풀이 완료 <span style="color:var(--primary);">(안 푼 ${unsolved.toLocaleString()}개 보기)</span>`;
+        boxSolved.title = `클릭하여 안 푼 문제(${unsolved.toLocaleString()}문항)만 모아보기`;
+      } else {
+        solvedLabel.innerHTML = `✅ 누적 풀이 완료 <span style="color:var(--success);">(전 문항 완료!)</span>`;
+        boxSolved.title = "모든 문제를 다 풀었습니다!";
+      }
+    }
+    if (boxWrong) boxWrong.classList.toggle("active-wrong", isPracticeMode && stVal === "WRONG");
+    if (boxBm) boxBm.classList.toggle("active-bookmark", isPracticeMode && stVal === "BOOKMARK");
+  }
+
+  function renderQuestionCard(q, displayNum, forceShowAns = false) {
+    const userAns = state.answers[q.id];
+    const isAnswered = !!userAns;
+    const isRevealed = isAnswered || forceShowAns || !!revealedSingle[q.id];
+    const isBookmarked = !!state.bookmarks[q.id];
+
+    const dupBadges = (q.appearances && q.appearances.length > 1)
+      ? `<span class="badge dup" title="중복 출제된 회차: ${q.appearances.join(', ')}">중복 출제 ${q.appearances.length}회 (${q.appearances.slice(1).join(', ')})</span>`
+      : "";
+
+    let choicesHtml = "";
+    q.choices.forEach((cHtml, idx) => {
+      const cNum = idx + 1;
+      let cls = "choice-btn";
+      if (isRevealed) {
+        if (cNum === q.answer) cls += " correct";
+        else if (userAns === cNum && cNum !== q.answer) cls += " wrong";
+      }
+      choicesHtml += `
+        <button class="${cls}" data-qid="${q.id}" data-choice="${cNum}">
+          <span class="choice-num">${cNum}</span>
+          <span>${cHtml}</span>
+        </button>
+      `;
+    });
+
+    const expContent = q.explanation
+      ? q.explanation
+      : `<span class="exp-empty">등록된 해설이 없습니다. (정답: ${q.answer}번)</span>`;
+
+    return `
+      <div class="q-card" id="qcard-${q.id}">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge subj">${q.subject}</span>
+            <span class="badge">${q.examLabel} #${q.num}</span>
+            ${dupBadges}
+            <span class="badge">정답률 ${q.rate}%</span>
+          </div>
+          <button class="btn" data-bm="${q.id}">${isBookmarked ? "★ 북마크됨" : "☆ 북마크"}</button>
+        </div>
+
+        <div class="q-num-title">
+          <span class="q-num">Q${displayNum}.</span>${q.question}
+        </div>
+
+        <div class="choices">${choicesHtml}</div>
+
+        <div class="q-footer">
+          <div style="font-size:13px; font-weight:700; color:${isAnswered ? (userAns === q.answer ? 'var(--success)' : 'var(--danger)') : 'var(--muted)'}">
+            ${isAnswered
+              ? (userAns === q.answer ? "✅ 정답입니다!" : `❌ 오답입니다. (정답: ${q.answer}번)`)
+              : (isRevealed ? `📌 정답: ${q.answer}번` : "보기를 선택해 주세요.")}
+          </div>
+          <button class="btn" data-peek="${q.id}">${isRevealed ? "해설 접기/확인" : "👁️ 정답·해설 보기"}</button>
+        </div>
+
+        <div class="exp-box ${isRevealed ? "show" : ""}" id="exp-${q.id}">
+          <div class="exp-title">💡 정답 [${q.answer}번] 및 해설</div>
+          <div>${expContent}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Mock Exam Functions
+  function startMockExam(preferUnsolved = false) {
+    if (mock.timerId) clearInterval(mock.timerId);
+    const picked = [];
+    for (const s of SUBJECTS) {
+      let pool = DATA.questions.filter(q => q.subject === s);
+      if (preferUnsolved) {
+        const unsolved = shuffleArr(pool.filter(q => !state.answers[q.id]));
+        const solved = shuffleArr(pool.filter(q => state.answers[q.id]));
+        pool = unsolved.concat(solved);
+      } else {
+        pool = shuffleArr(pool);
+      }
+      picked.push(...pool.slice(0, MOCK_PER_SUBJECT));
+    }
+
+    mock = {
+      active: true,
+      submitted: false,
+      questions: picked,
+      userAns: {},
+      currentIdx: 0,
+      secondsLeft: MOCK_DURATION_SEC,
+      submittedRecordId: null,
+      timerId: null,
+      reviewFilter: "all",
+      reviewViewType: "omr"
+    };
+
+    mock.timerId = setInterval(() => {
+      if (!mock.active || mock.submitted) return;
+      mock.secondsLeft--;
+      const el = document.getElementById("mockTimerDisplay");
+      if (el) {
+        el.textContent = formatTime(mock.secondsLeft);
+        el.classList.toggle("urgent", mock.secondsLeft <= 600);
+      }
+      if (mock.secondsLeft <= 0) {
+        submitMockExam(true);
+      }
+    }, 1000);
+
+    render();
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+    const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return `⏱️ ${hh}:${mm}:${ss}`;
+  }
+
+  function submitMockExam(auto = false) {
+    if (!auto) {
+      const answeredCnt = Object.keys(mock.userAns).length;
+      if (answeredCnt < mock.questions.length) {
+        if (!confirm(`아직 풀지 않은 문제가 ${mock.questions.length - answeredCnt}개 있습니다. 제출하고 채점할까요?`)) return;
+      }
+    }
+    mock.submitted = true;
+    if (mock.timerId) { clearInterval(mock.timerId); mock.timerId = null; }
+
+    // Save answers into global progress
+    mock.questions.forEach((q, idx) => {
+      const ua = mock.userAns[idx];
+      if (ua) {
+        state.answers[q.id] = ua;
+      }
+    });
+
+    const evalRes = evaluateMock(mock.questions, mock.userAns);
+    const now = Date.now();
+    const elapsedSec = Math.max(0, Math.min(MOCK_DURATION_SEC, MOCK_DURATION_SEC - mock.secondsLeft));
+    const recordId = `mock_${now}_${Math.random().toString(36).slice(2, 6)}`;
+
+    const record = {
+      id: recordId,
+      timestamp: now,
+      dateCode: formatDateCode(now),
+      timeText: formatTimeClock(now),
+      date: new Date(now).toLocaleString("ko-KR"),
+      questionIds: mock.questions.map(q => q.id),
+      userAns: Object.assign({}, mock.userAns),
+      subjScores: evalRes.subjScores,
+      avg: evalRes.avg,
+      correct: evalRes.totalCorrect,
+      wrong: evalRes.totalWrong,
+      passed: evalRes.passed,
+      hasFailSubj: evalRes.hasFailSubj,
+      elapsedSec
+    };
+
+    mock.submittedRecordId = recordId;
+    mock.reviewFilter = "all";
+    mock.reviewViewType = "omr";
+    mock.currentIdx = 0;
+
+    state.mockHistory.unshift(record);
+    if (state.mockHistory.length > 100) state.mockHistory.length = 100;
+
+    saveState();
+    updateStats();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getVisibleReviewIndices(questions, userAns, filterType) {
+    const indices = [];
+    for (let i = 0; i < questions.length; i++) {
+      const isCorrect = Number(userAns[i]) === questions[i].answer;
+      if (filterType === "wrong" && isCorrect) continue;
+      if (filterType === "correct" && !isCorrect) continue;
+      indices.push(i);
+    }
+    return indices;
+  }
+
+  function openHistoryRecord(recordId, initialFilter = "all") {
+    const rec = state.mockHistory.find(h => h.id === recordId);
+    if (!rec) return;
+    const questions = resolveRecordQuestions(rec);
+    const visible = questions.length > 0
+      ? getVisibleReviewIndices(questions, rec.userAns || {}, initialFilter)
+      : [];
+    mode = "history";
+    setActiveModeTab("modeHistoryBtn");
+    document.getElementById("btnToggleAllAns").style.display = "none";
+    document.getElementById("btnReshuffle").style.display = "none";
+    historyReview.selectedId = rec.id;
+    historyReview.filter = initialFilter;
+    historyReview.viewType = "omr";
+    historyReview.currentIdx = visible.length > 0 ? visible[0] : 0;
+    updateStats();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function deleteHistoryRecord(recordId) {
+    const idx = state.mockHistory.findIndex(h => h.id === recordId);
+    if (idx < 0) return;
+    const meta = getRecordMeta(state.mockHistory[idx]);
+    const label = meta.timeText ? `${meta.dateCode} (${meta.timeText})` : meta.dateCode;
+    if (!confirm(`${label} 모의고사 기록을 삭제할까요?`)) return;
+    state.mockHistory.splice(idx, 1);
+    if (historyReview.selectedId === recordId) {
+      historyReview.selectedId = null;
+    }
+    saveState();
+    updateStats();
+    render();
+  }
+
+  function renderReviewQuestionCardHtml(q, qIdx, ua, totalCount) {
+    const numUa = Number(ua) || 0;
+    const isCorrect = numUa === q.answer;
+    const statusBadge = isCorrect
+      ? `<span class="badge is-correct-badge">✅ 맞힘 (내 답: ${numUa}번)</span>`
+      : (numUa
+        ? `<span class="badge is-wrong-badge">❌ 틀림 (내 답: ${numUa}번 · 정답: ${q.answer}번)</span>`
+        : `<span class="badge is-wrong-badge">❌ 미응답 (정답: ${q.answer}번)</span>`);
+
+    let choicesHtml = "";
+    q.choices.forEach((cHtml, idx) => {
+      const cNum = idx + 1;
+      let cls = "choice-btn";
+      if (cNum === q.answer) cls += " correct";
+      else if (numUa === cNum && cNum !== q.answer) cls += " wrong";
+      choicesHtml += `
+        <button class="${cls}" type="button" style="cursor:default;">
+          <span class="choice-num">${cNum}</span>
+          <span>${cHtml}</span>
+        </button>
+      `;
+    });
+
+    const expContent = q.explanation
+      ? q.explanation
+      : `<span class="exp-empty">등록된 해설이 없습니다. (정답: ${q.answer}번)</span>`;
+
+    return `
+      <div class="q-card">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge subj">${q.subject}</span>
+            <span class="badge">모의고사 ${qIdx + 1} / ${totalCount}</span>
+            ${statusBadge}
+            <span class="badge">${q.examLabel} #${q.num}</span>
+          </div>
+          <button class="btn" data-bm="${q.id}">${state.bookmarks[q.id] ? "★ 북마크됨" : "☆ 북마크"}</button>
+        </div>
+        <div class="q-num-title"><span class="q-num">${qIdx + 1}.</span>${q.question}</div>
+        <div class="choices">${choicesHtml}</div>
+        <div class="exp-box show">
+          <div class="exp-title">💡 정답 [${q.answer}번] 및 해설</div>
+          <div>${expContent}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSubmittedReview(opts) {
+    const {
+      context,         // 'mock' | 'history'
+      questions,
+      userAns,
+      record,
+      filter,          // 'all' | 'wrong' | 'correct'
+      viewType,        // 'omr' | 'list'
+      currentIdx: curIdx
+    } = opts;
+
+    const evalRes = evaluateMock(questions, userAns);
+    const meta = record ? getRecordMeta(record) : {
+      dateCode: formatDateCode(Date.now()),
+      timeText: formatTimeClock(Date.now()),
+      dateFull: formatDateFull(Date.now()),
+      elapsedSec: null
+    };
+    const elapsedLabel = record && typeof record.elapsedSec === "number" ? formatElapsed(record.elapsedSec) : "";
+
+    let passReasonText = "";
+    if (evalRes.passed) {
+      passReasonText = "전 과목 40점 이상 · 평균 60점 이상 충족";
+    } else if (evalRes.hasFailSubj && evalRes.exactAvg < MOCK_PASS_AVG_MIN) {
+      passReasonText = "과락 과목 발생 (40점 미만) 및 평균 60점 미만";
+    } else if (evalRes.hasFailSubj) {
+      passReasonText = "평균 60점 이상이나 과락 과목 발생 (40점 미만)";
+    } else {
+      passReasonText = "전 과목 과락은 면했으나 평균 60점 미만";
+    }
+
+    const visibleIndices = getVisibleReviewIndices(questions, userAns, filter);
+    let activeIdx = curIdx;
+    if (visibleIndices.length > 0 && !visibleIndices.includes(activeIdx)) {
+      activeIdx = visibleIndices[0];
+      if (context === "mock") mock.currentIdx = activeIdx;
+      else historyReview.currentIdx = activeIdx;
+    }
+
+    const topNavHtml = context === "history"
+      ? `<div class="review-topbar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="btnBackToHistoryList">← 모의고사 목록으로</button>
+            <span class="history-date-code">📅 ${escapeHtml(meta.dateCode)}</span>
+            ${meta.timeText ? `<span class="history-time">🕒 ${escapeHtml(meta.timeText)}</span>` : ""}
+            <span class="pass-pill ${evalRes.passed ? "pass" : "fail"}">${evalRes.passed ? "✅ 합격" : "❌ 불합격"}</span>
+            ${meta.dateFull ? `<span style="font-size:12px; color:var(--muted);">${escapeHtml(meta.dateFull)}</span>` : ""}
+          </div>
+          <button class="btn btn-danger" id="btnDeleteCurrentHistory">🗑️ 이 기록 삭제</button>
+        </div>`
+      : "";
+
+    const resultBannerHtml = `
+      <div class="result-banner ${evalRes.passed ? "pass" : "fail"}">
+        <div style="display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+          <span class="badge" style="font-size:12px;">📅 ${escapeHtml(meta.dateCode)}${meta.timeText ? " · " + escapeHtml(meta.timeText) : ""}</span>
+          <span class="pass-pill ${evalRes.passed ? "pass" : "fail"}">${evalRes.passed ? "합격" : "불합격"}</span>
+          ${elapsedLabel ? `<span class="badge">⏱️ 소요 ${elapsedLabel}</span>` : ""}
+        </div>
+        <div style="font-size:24px; font-weight:900; color:${evalRes.passed ? "var(--success)" : "var(--danger)"}">
+          ${evalRes.passed ? "🎉 합격입니다!" : "😢 불합격입니다"}
+        </div>
+        <div style="font-size:16px; font-weight:700; margin-top:4px;">
+          평균 <b>${formatScore(evalRes.avg)}점</b> (맞힌 문제 <b>${evalRes.totalCorrect}</b> / 틀린 문제 <b>${evalRes.totalWrong}</b> · 총 ${evalRes.totalQuestions}문항)
+        </div>
+        <div style="font-size:13px; font-weight:700; margin-top:4px; color:${evalRes.passed ? "var(--success)" : "var(--danger)"}">
+          ${passReasonText}
+        </div>
+        ${context === "mock" ? `<div style="font-size:12px; color:var(--muted); margin-top:6px;">💾 <b>${escapeHtml(meta.dateCode)} ${escapeHtml(meta.timeText)}</b> 기록이 <b>친 모의고사 다시보기</b>에 자동 저장되었습니다.</div>` : ""}
+        <div class="result-scores">
+          ${evalRes.subjScores.map(s => `
+            <div class="result-score-card ${s.isFail ? "fail-subj" : ""}">
+              <div style="font-size:12px; color:var(--muted); font-weight:700;">${s.subject}</div>
+              <div style="font-size:20px; font-weight:800; color:${s.isFail ? "var(--danger)" : "var(--text)"}; margin-top:2px;">
+                ${s.score}점 <span style="font-size:12px; font-weight:600;">(${s.correct}/${s.total})</span>
+              </div>
+              <div style="font-size:11px; font-weight:800; margin-top:3px; color:${s.isFail ? "var(--danger)" : "var(--success)"}">
+                ${s.isFail ? "❌ 과락 (40점 미만)" : "✅ 통과 (40점 이상)"}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="review-filter-bar">
+          <button class="btn ${filter === "all" ? "active" : ""}" data-review-filter="all">📋 전체 문제 보기 (${evalRes.totalQuestions})</button>
+          <button class="btn ${filter === "wrong" ? "active-wrong" : ""}" data-review-filter="wrong">❌ 틀린 문제 보기 (${evalRes.totalWrong})</button>
+          <button class="btn ${filter === "correct" ? "active-correct" : ""}" data-review-filter="correct">✅ 맞힌 문제 보기 (${evalRes.totalCorrect})</button>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn ${viewType === "omr" ? "active" : ""}" data-review-view="omr">🎯 한 문제씩 보기 (OMR)</button>
+          <button class="btn ${viewType === "list" ? "active" : ""}" data-review-view="list">📄 리스트로 한눈에 보기</button>
+          ${context === "mock"
+            ? `<button class="btn" id="btnGoHistoryFromMock">📂 친 모의고사 다시보기 목록</button>
+               <button class="btn btn-primary" id="btnMockRetry">🔄 새 모의고사 다시 풀기</button>`
+            : ""}
+        </div>
+      </div>
+    `;
+
+    let bodyHtml = "";
+    if (visibleIndices.length === 0) {
+      const emptyMsg = filter === "wrong"
+        ? "🎉 틀린 문제가 없습니다! 모든 문제를 정확히 맞히셨습니다."
+        : (filter === "correct" ? "맞힌 문제가 없습니다." : "표시할 문제가 없습니다.");
+      bodyHtml = `<div class="panel" style="text-align:center; padding:36px 20px; font-weight:700; color:var(--muted);">${emptyMsg}</div>`;
+    } else if (viewType === "list") {
+      const filterTitle = filter === "wrong"
+        ? `❌ 틀린 문제 모아보기 (총 ${visibleIndices.length}문항)`
+        : (filter === "correct"
+          ? `✅ 맞힌 문제 모아보기 (총 ${visibleIndices.length}문항)`
+          : `📋 전체 문제 해설 모아보기 (총 ${visibleIndices.length}문항)`);
+      bodyHtml = `
+        <div class="panel" style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-weight:800; font-size:14px;">${filterTitle}</span>
+          <span style="font-size:12px; color:var(--muted);">과목 순서대로 표시됩니다.</span>
+        </div>
+        ${visibleIndices.map(idx => renderReviewQuestionCardHtml(questions[idx], idx, userAns[idx], questions.length)).join("")}
+      `;
+    } else {
+      const posInVisible = visibleIndices.indexOf(activeIdx);
+      const q = questions[activeIdx];
+      const ua = userAns[activeIdx];
+      const filterLabel = filter === "wrong" ? "틀린 문제 " : (filter === "correct" ? "맞힌 문제 " : "");
+
+      const omrSections = SUBJECTS.map((s, sIdx) => {
+        const sc = evalRes.subjScores[sIdx];
+        const start = sIdx * MOCK_PER_SUBJECT;
+        const end = Math.min(questions.length, (sIdx + 1) * MOCK_PER_SUBJECT);
+        let cells = "";
+        for (let i = start; i < end; i++) {
+          const isCorr = Number(userAns[i]) === questions[i].answer;
+          if (filter === "wrong" && isCorr) continue;
+          if (filter === "correct" && !isCorr) continue;
+          let cls = "omr-cell";
+          if (i === activeIdx) cls += " current";
+          cls += isCorr ? " is-correct" : " is-wrong";
+          cells += `<div class="${cls}" data-review-omr="${i}">${i + 1}</div>`;
+        }
+        const scoreTag = sc
+          ? `<span style="color:${sc.isFail ? "var(--danger)" : "var(--muted)"};">${sc.score}점${sc.isFail ? " 과락" : ""}</span>`
+          : "";
+        return `
+          <div class="omr-section-title" style="display:flex; justify-content:space-between; gap:6px;">
+            <span>${s}</span>
+            ${scoreTag}
+          </div>
+          ${cells ? `<div class="omr-grid">${cells}</div>` : `<div style="font-size:11px; color:var(--muted); padding:3px 2px;">해당 문제 없음</div>`}
+        `;
+      }).join("");
+
+      bodyHtml = `
+        <div class="mock-layout">
+          <div>
+            ${renderReviewQuestionCardHtml(q, activeIdx, ua, questions.length)}
+            <div class="cbt-nav">
+              <button class="btn" id="reviewPrev" ${posInVisible <= 0 ? "disabled" : ""}>← 이전 문제</button>
+              <span style="font-size:13px; font-weight:700; color:var(--muted);">
+                ${filterLabel}${posInVisible + 1} / ${visibleIndices.length} (모의고사 #${activeIdx + 1}번)
+              </span>
+              <button class="btn btn-primary" id="reviewNext" ${posInVisible >= visibleIndices.length - 1 ? "disabled" : ""}>다음 문제 →</button>
+            </div>
+          </div>
+
+          <div class="omr-panel">
+            <div class="omr-timer" style="font-size:16px;">
+              <div>${escapeHtml(meta.dateCode)}${meta.timeText ? " · " + escapeHtml(meta.timeText.slice(0, 5)) : ""}</div>
+              <div style="margin-top:4px;">
+                <span class="pass-pill ${evalRes.passed ? "pass" : "fail"}">${evalRes.passed ? "✅ 합격" : "❌ 불합격"} (${formatScore(evalRes.avg)}점)</span>
+              </div>
+            </div>
+            <div style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:8px;">
+              맞힘 <b style="color:var(--success)">${evalRes.totalCorrect}</b> · 틀림 <b style="color:var(--danger)">${evalRes.totalWrong}</b>
+            </div>
+            ${omrSections}
+            <div style="margin-top:14px; display:flex; flex-direction:column; gap:7px;">
+              ${context === "history"
+                ? `<button class="btn" id="btnBackToHistoryFromOmr" style="justify-content:center;">← 모의고사 목록으로</button>`
+                : `<button class="btn btn-danger" id="btnExitMock" style="justify-content:center;">모의고사 종료</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    quizContainer.innerHTML = `${topNavHtml}${resultBannerHtml}${bodyHtml}`;
+
+    // Bind filter & view buttons
+    quizContainer.querySelectorAll("[data-review-filter]").forEach(btn => {
+      btn.onclick = () => {
+        const nextFilter = btn.dataset.reviewFilter;
+        const nextVisible = getVisibleReviewIndices(questions, userAns, nextFilter);
+        const nextIdx = nextVisible.length > 0 ? nextVisible[0] : 0;
+        if (context === "mock") {
+          mock.reviewFilter = nextFilter;
+          mock.currentIdx = nextIdx;
+        } else {
+          historyReview.filter = nextFilter;
+          historyReview.currentIdx = nextIdx;
+        }
+        render();
+      };
+    });
+
+    quizContainer.querySelectorAll("[data-review-view]").forEach(btn => {
+      btn.onclick = () => {
+        const nextView = btn.dataset.reviewView;
+        if (context === "mock") mock.reviewViewType = nextView;
+        else historyReview.viewType = nextView;
+        render();
+      };
+    });
+
+    const prevBtn = document.getElementById("reviewPrev");
+    const nextBtn = document.getElementById("reviewNext");
+    if (prevBtn && nextBtn) {
+      const pos = visibleIndices.indexOf(activeIdx);
+      prevBtn.onclick = () => {
+        if (pos > 0) {
+          const target = visibleIndices[pos - 1];
+          if (context === "mock") mock.currentIdx = target;
+          else historyReview.currentIdx = target;
+          render();
+        }
+      };
+      nextBtn.onclick = () => {
+        if (pos >= 0 && pos < visibleIndices.length - 1) {
+          const target = visibleIndices[pos + 1];
+          if (context === "mock") mock.currentIdx = target;
+          else historyReview.currentIdx = target;
+          render();
+        }
+      };
+    }
+
+    const retryBtn = document.getElementById("btnMockRetry");
+    if (retryBtn) retryBtn.onclick = () => startMockExam(false);
+
+    const goHistBtn = document.getElementById("btnGoHistoryFromMock");
+    if (goHistBtn) {
+      goHistBtn.onclick = () => {
+        mode = "history";
+        historyReview.selectedId = null;
+        setActiveModeTab("modeHistoryBtn");
+        updateStats();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    const exitBtn = document.getElementById("btnExitMock");
+    if (exitBtn) {
+      exitBtn.onclick = () => {
+        if (mock.timerId) { clearInterval(mock.timerId); mock.timerId = null; }
+        mock.active = false;
+        render();
+      };
+    }
+
+    const backBtn1 = document.getElementById("btnBackToHistoryList");
+    const backBtn2 = document.getElementById("btnBackToHistoryFromOmr");
+    const goBackList = () => {
+      historyReview.selectedId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    if (backBtn1) backBtn1.onclick = goBackList;
+    if (backBtn2) backBtn2.onclick = goBackList;
+
+    const delBtn = document.getElementById("btnDeleteCurrentHistory");
+    if (delBtn && record) {
+      delBtn.onclick = () => deleteHistoryRecord(record.id);
+    }
+  }
+
+  function renderMockHistoryView() {
+    if (historyReview.selectedId) {
+      const rec = state.mockHistory.find(h => h.id === historyReview.selectedId);
+      if (rec) {
+        const questions = resolveRecordQuestions(rec);
+        if (questions.length > 0) {
+          renderSubmittedReview({
+            context: "history",
+            questions,
+            userAns: rec.userAns || {},
+            record: rec,
+            filter: historyReview.filter,
+            viewType: historyReview.viewType,
+            currentIdx: historyReview.currentIdx
+          });
+          return;
+        }
+        // Legacy record (saved before question-level storage was added)
+        const meta = getRecordMeta(rec);
+        quizContainer.innerHTML = `
+          <div class="review-topbar">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button class="btn" id="btnBackToHistoryList">← 모의고사 목록으로</button>
+              <span class="history-date-code">📅 ${escapeHtml(meta.dateCode)}</span>
+              ${meta.timeText ? `<span class="history-time">🕒 ${escapeHtml(meta.timeText)}</span>` : ""}
+              <span class="pass-pill ${rec.passed ? "pass" : "fail"}">${rec.passed ? "✅ 합격" : "❌ 불합격"}</span>
+            </div>
+            <button class="btn btn-danger" id="btnDeleteCurrentHistory">🗑️ 이 기록 삭제</button>
+          </div>
+          <div class="result-banner ${rec.passed ? "pass" : "fail"}">
+            <div style="font-size:24px; font-weight:900; color:${rec.passed ? "var(--success)" : "var(--danger)"}">
+              ${rec.passed ? "🎉 합격입니다!" : "😢 불합격입니다"}
+            </div>
+            <div style="font-size:17px; font-weight:800; margin-top:6px;">
+              평균 <b>${formatScore(rec.avg)}점</b> (맞힌 문제 <b>${meta.correct}</b> / 틀린 문제 <b>${meta.wrong}</b> · 총 ${meta.total}문항)
+            </div>
+            <p style="font-size:13px; color:var(--muted); margin:12px auto 0; max-width:560px;">
+              이 기록은 기능 업데이트 이전에 응시하여 개별 문항과 과목별 점수가 저장되지 않은 기록입니다.<br/>
+              업데이트 이후 새로 응시하는 모의고사부터는 <b>합격/불합격</b>을 누르면 <b>1·2·3과목 점수</b>와 <b>맞힌 문제·틀린 문제</b>를 모두 다시 볼 수 있습니다.
+            </p>
+            <div style="margin-top:16px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn" id="btnLegacyBack">← 모의고사 목록으로</button>
+              <button class="btn btn-primary" id="btnLegacyNewMock">📝 새 모의고사 치러 가기</button>
+            </div>
+          </div>
+        `;
+        const goBack = () => { historyReview.selectedId = null; render(); };
+        document.getElementById("btnBackToHistoryList").onclick = goBack;
+        document.getElementById("btnLegacyBack").onclick = goBack;
+        document.getElementById("btnDeleteCurrentHistory").onclick = () => deleteHistoryRecord(rec.id);
+        document.getElementById("btnLegacyNewMock").onclick = () => {
+          mode = "mock";
+          historyReview.selectedId = null;
+          setActiveModeTab("modeMockBtn");
+          updateStats();
+          render();
+        };
+        return;
+      }
+      historyReview.selectedId = null;
+    }
+
+    const allHist = state.mockHistory;
+    const passCount = allHist.filter(h => h.passed).length;
+    const failCount = allHist.length - passCount;
+    const bestAvg = allHist.length > 0 ? Math.max(...allHist.map(h => Number(h.avg) || 0)) : 0;
+
+    const filteredHist = allHist.filter(h => {
+      if (historyReview.listFilter === "pass") return !!h.passed;
+      if (historyReview.listFilter === "fail") return !h.passed;
+      return true;
+    });
+
+    if (allHist.length === 0) {
+      quizContainer.innerHTML = `
+        <div class="panel" style="text-align:center; padding:42px 22px;">
+          <h2 style="margin:0 0 8px;">📂 친 모의고사 다시보기</h2>
+          <p style="color:var(--muted); margin:0 0 20px;">
+            아직 저장된 모의고사 기록이 없습니다.<br/>
+            60문제 모의고사를 완료하면 날짜·시간별로 자동 저장되며, 합격/불합격 여부와 틀린 문제·맞힌 문제를 언제든 다시 볼 수 있습니다.
+          </p>
+          <button class="btn btn-primary" id="btnGoTakeMock" style="padding:11px 20px; font-size:15px;">📝 60문제 모의고사 치러 가기</button>
+        </div>
+      `;
+      document.getElementById("btnGoTakeMock").onclick = () => {
+        mode = "mock";
+        setActiveModeTab("modeMockBtn");
+        updateStats();
+        render();
+      };
+      return;
+    }
+
+    // Group saved mock exams by dateCode (e.g., 261208) preserving newest-first order
+    const groups = [];
+    const groupMap = new Map();
+    filteredHist.forEach(h => {
+      const meta = getRecordMeta(h);
+      const key = meta.dateCode;
+      if (!groupMap.has(key)) {
+        const g = { dateCode: key, dateFull: meta.dateFull, items: [] };
+        groupMap.set(key, g);
+        groups.push(g);
+      }
+      groupMap.get(key).items.push({ h, meta });
+    });
+
+    const groupsHtml = filteredHist.length === 0
+      ? `<div class="panel" style="text-align:center; padding:32px 20px; color:var(--muted);">선택한 조건(${historyReview.listFilter === "pass" ? "합격" : "불합격"})에 해당하는 모의고사 기록이 없습니다.</div>`
+      : groups.map(g => {
+          const gPass = g.items.filter(x => x.h.passed).length;
+          const gFail = g.items.length - gPass;
+          const itemsHtml = g.items.map(({ h, meta }) => {
+            const subjList = Array.isArray(h.subjScores) && h.subjScores.length > 0
+              ? h.subjScores
+              : null;
+            const hasFailSubj = typeof h.hasFailSubj === "boolean"
+              ? h.hasFailSubj
+              : (subjList ? subjList.some(s => s.score < MOCK_PASS_SUBJECT_MIN) : false);
+            const elapsedTxt = typeof h.elapsedSec === "number" ? formatElapsed(h.elapsedSec) : "";
+
+            const subjChipsHtml = subjList
+              ? `<div class="history-subj-chips">
+                  ${subjList.map((s, idx) => {
+                    const isF = s.score < MOCK_PASS_SUBJECT_MIN;
+                    const shortTitle = `${idx + 1}과목`;
+                    return `<span class="subj-chip ${isF ? "fail-subj" : ""}">${shortTitle} ${s.score}점 (${s.correct}/${s.total || MOCK_PER_SUBJECT})${isF ? " · 과락" : ""}</span>`;
+                  }).join("")}
+                </div>`
+              : "";
+
+            return `
+              <div class="history-item" data-open-history="${escapeHtml(h.id)}" data-open-filter="all">
+                <div class="history-item-top">
+                  <div class="history-item-left">
+                    <span class="history-date-code">📅 ${escapeHtml(meta.dateCode)}</span>
+                    ${meta.timeText ? `<span class="history-time">🕒 ${escapeHtml(meta.timeText)}</span>` : ""}
+                    <span class="pass-pill ${h.passed ? "pass" : "fail"}">${h.passed ? "✅ 합격" : "❌ 불합격"}</span>
+                    ${!h.passed && hasFailSubj ? `<span class="fail-reason-pill">과락 (40점 미만)</span>` : ""}
+                  </div>
+                  <div class="history-score-summary">
+                    평균 <b style="font-size:16px; color:${h.passed ? "var(--success)" : "var(--danger)"}">${formatScore(h.avg)}점</b>
+                    <span style="color:var(--muted); font-size:12px; font-weight:600;">
+                      (맞힘 ${meta.correct} / 틀림 ${meta.wrong} · 총 ${meta.total}문항${elapsedTxt ? " · 소요 " + elapsedTxt : ""})
+                    </span>
+                  </div>
+                </div>
+                ${subjChipsHtml}
+                <div class="history-item-actions">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    ${meta.hasDetails
+                      ? `<button class="btn btn-primary" data-open-history="${escapeHtml(h.id)}" data-open-filter="all">📖 점수·전체 보기</button>
+                         <button class="btn" style="color:var(--danger); border-color:var(--danger);" data-open-history="${escapeHtml(h.id)}" data-open-filter="wrong">❌ 틀린 문제 (${meta.wrong})</button>
+                         <button class="btn" style="color:var(--success); border-color:var(--success);" data-open-history="${escapeHtml(h.id)}" data-open-filter="correct">✅ 맞힌 문제 (${meta.correct})</button>`
+                      : `<span style="font-size:12px; color:var(--muted);">업데이트 전 요약 기록 (클릭하여 점수 보기)</span>`}
+                  </div>
+                  <button class="btn btn-danger" data-delete-history="${escapeHtml(h.id)}">🗑️ 삭제</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="history-date-group">
+              <div class="history-date-heading">
+                <span>📅 ${escapeHtml(g.dateCode)}${g.dateFull ? ` · ${escapeHtml(g.dateFull)}` : ""} · 총 ${g.items.length}회</span>
+                <span>합격 <b style="color:var(--success)">${gPass}</b> · 불합격 <b style="color:var(--danger)">${gFail}</b></span>
+              </div>
+              <div class="history-list">${itemsHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+    quizContainer.innerHTML = `
+      <div class="panel">
+        <div class="history-header-card">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:19px;">📂 친 모의고사 다시보기</h2>
+            <div style="font-size:13px; color:var(--muted);">
+              날짜·시간별로 저장된 모의고사 기록입니다. 원하는 기록을 눌러 틀린 문제와 맞힌 문제를 다시 확인하세요.
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn ${historyReview.listFilter === "all" ? "active" : ""}" data-hist-list-filter="all">전체 (${allHist.length})</button>
+            <button class="btn ${historyReview.listFilter === "pass" ? "active-correct" : ""}" data-hist-list-filter="pass">✅ 합격 (${passCount})</button>
+            <button class="btn ${historyReview.listFilter === "fail" ? "active-wrong" : ""}" data-hist-list-filter="fail">❌ 불합격 (${failCount})</button>
+          </div>
+        </div>
+        <div class="history-summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">총 응시 횟수</div>
+            <div class="stat-val blue">${allHist.length}회</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">합격 횟수</div>
+            <div class="stat-val green">${passCount}회</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">불합격 횟수</div>
+            <div class="stat-val red">${failCount}회</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">최고 평균 점수</div>
+            <div class="stat-val">${formatScore(bestAvg)}점</div>
+          </div>
+        </div>
+      </div>
+      ${groupsHtml}
+    `;
+
+    quizContainer.querySelectorAll("[data-hist-list-filter]").forEach(btn => {
+      btn.onclick = () => {
+        historyReview.listFilter = btn.dataset.histListFilter;
+        render();
+      };
+    });
+  }
+
+  function renderMockView() {
+    if (!mock.active) {
+      const histHtml = state.mockHistory.length
+        ? `<div style="margin-top:22px; text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+              <div style="font-weight:800; font-size:14px;">📊 최근 모의고사 기록 (합격/불합격 기록을 누르면 점수·맞힌 문제·틀린 문제 보기)</div>
+              <button class="btn" id="btnViewAllHistory" style="padding:5px 10px; font-size:12px;">📂 전체 기록 보기 (${state.mockHistory.length}) →</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${state.mockHistory.slice(0, 10).map(h => {
+                const meta = getRecordMeta(h);
+                const subjChips = (Array.isArray(h.subjScores) && h.subjScores.length > 0)
+                  ? `<div class="history-subj-chips" style="margin:6px 0 0;">
+                      ${h.subjScores.map((s, idx) => {
+                        const isF = s.score < MOCK_PASS_SUBJECT_MIN;
+                        return `<span class="subj-chip ${isF ? "fail-subj" : ""}" style="font-size:11px; padding:2px 7px;">${idx + 1}과목 ${s.score}점 (${s.correct}/${s.total || MOCK_PER_SUBJECT})${isF ? " · 과락" : ""}</span>`;
+                      }).join("")}
+                    </div>`
+                  : "";
+                return `
+                  <div class="recent-hist-row clickable" style="flex-direction:column; align-items:stretch; gap:6px;" data-open-history="${escapeHtml(h.id)}" data-open-filter="all">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <b style="font-size:14px; font-variant-numeric:tabular-nums;">📅 ${escapeHtml(meta.dateCode)}</b>
+                        ${meta.timeText ? `<span style="color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums;">${escapeHtml(meta.timeText)}</span>` : ""}
+                        <span class="pass-pill ${h.passed ? "pass" : "fail"}" title="클릭하여 점수와 맞힌 문제·틀린 문제 보기">${h.passed ? "✅ 합격" : "❌ 불합격"}</span>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span><b>평균 ${formatScore(h.avg)}점</b> <span style="color:var(--muted); font-size:12px;">(맞힘 ${meta.correct} / 틀림 ${meta.wrong})</span></span>
+                        <span style="color:var(--primary); font-weight:700; font-size:12px;">점수·문제 보기 →</span>
+                      </div>
+                    </div>
+                    ${subjChips}
+                    ${meta.hasDetails
+                      ? `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;">
+                          <button class="btn" style="padding:4px 9px; font-size:12px;" data-open-history="${escapeHtml(h.id)}" data-open-filter="all">📋 전체 보기 (${meta.total})</button>
+                          <button class="btn" style="padding:4px 9px; font-size:12px; color:var(--danger); border-color:var(--danger);" data-open-history="${escapeHtml(h.id)}" data-open-filter="wrong">❌ 틀린 문제 (${meta.wrong})</button>
+                          <button class="btn" style="padding:4px 9px; font-size:12px; color:var(--success); border-color:var(--success);" data-open-history="${escapeHtml(h.id)}" data-open-filter="correct">✅ 맞힌 문제 (${meta.correct})</button>
+                        </div>`
+                      : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>`
+        : "";
+
+      quizContainer.innerHTML = `
+        <div class="panel" style="text-align:center; padding:36px 22px;">
+          <h2 style="margin:0 0 8px;">📝 60문제 실전 모의고사</h2>
+          <p style="color:var(--muted); margin:0 0 20px;">
+            실제 시험과 동일하게 <b>1·2·3과목 각 20문항씩 총 60문항</b>(제한시간 <b>1시간 30분</b>)이 출제됩니다.<br/>
+            한 과목당 <b>40점 미만 과락</b>, 전 과목 <b>평균 60점 이상</b>이면 합격입니다.
+          </p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnStartMockRandom" style="padding:11px 20px; font-size:15px;">🚀 새 모의고사 시작 (전체 랜덤)</button>
+            <button class="btn" id="btnStartMockUnsolved" style="padding:11px 20px; font-size:15px;">✨ 안 푼 문제 우선 출제</button>
+          </div>
+          ${histHtml}
+        </div>
+      `;
+      document.getElementById("btnStartMockRandom").onclick = () => startMockExam(false);
+      document.getElementById("btnStartMockUnsolved").onclick = () => startMockExam(true);
+      const viewAllBtn = document.getElementById("btnViewAllHistory");
+      if (viewAllBtn) {
+        viewAllBtn.onclick = () => {
+          mode = "history";
+          historyReview.selectedId = null;
+          setActiveModeTab("modeHistoryBtn");
+          updateStats();
+          render();
+        };
+      }
+      return;
+    }
+
+    // Submitted summary view + review (All / Wrong / Correct)
+    if (mock.submitted) {
+      const savedRec = state.mockHistory.find(h => h.id === mock.submittedRecordId) || state.mockHistory[0] || null;
+      renderSubmittedReview({
+        context: "mock",
+        questions: mock.questions,
+        userAns: mock.userAns,
+        record: savedRec,
+        filter: mock.reviewFilter,
+        viewType: mock.reviewViewType,
+        currentIdx: mock.currentIdx
+      });
+      return;
+    }
+
+    // Active (in-progress) mock exam view
+    const qIdx = mock.currentIdx;
+    const q = mock.questions[qIdx];
+    const ua = mock.userAns[qIdx];
+
+    let choicesHtml = "";
+    q.choices.forEach((cHtml, idx) => {
+      const cNum = idx + 1;
+      let cls = "choice-btn";
+      if (ua === cNum) cls += " selected";
+      choicesHtml += `
+        <button class="${cls}" data-mock-choice="${cNum}">
+          <span class="choice-num">${cNum}</span>
+          <span>${cHtml}</span>
+        </button>
+      `;
+    });
+
+    const omrSections = SUBJECTS.map((s, sIdx) => {
+      let cells = "";
+      for (let i = sIdx * MOCK_PER_SUBJECT; i < (sIdx + 1) * MOCK_PER_SUBJECT; i++) {
+        let cls = "omr-cell";
+        if (i === qIdx) cls += " current";
+        if (mock.userAns[i]) cls += " answered";
+        cells += `<div class="${cls}" data-omr="${i}">${i + 1}</div>`;
+      }
+      return `<div class="omr-section-title">${s}</div><div class="omr-grid">${cells}</div>`;
+    }).join("");
+
+    quizContainer.innerHTML = `
+      <div class="mock-layout">
+        <div>
+          <div class="q-card">
+            <div class="q-meta">
+              <div class="q-badges">
+                <span class="badge subj">${q.subject}</span>
+                <span class="badge">모의고사 ${qIdx + 1} / ${mock.questions.length}</span>
+                <span class="badge">${q.examLabel} #${q.num}</span>
+              </div>
+              <button class="btn" data-bm="${q.id}">${state.bookmarks[q.id] ? "★ 북마크됨" : "☆ 북마크"}</button>
+            </div>
+            <div class="q-num-title"><span class="q-num">${qIdx + 1}.</span>${q.question}</div>
+            <div class="choices">${choicesHtml}</div>
+          </div>
+          <div class="cbt-nav">
+            <button class="btn" id="mockPrev" ${qIdx === 0 ? "disabled" : ""}>← 이전 문제</button>
+            <span style="font-size:13px; font-weight:700; color:var(--muted);">${qIdx + 1} / ${mock.questions.length}</span>
+            <button class="btn btn-primary" id="mockNext" ${qIdx >= mock.questions.length - 1 ? "disabled" : ""}>다음 문제 →</button>
+          </div>
+        </div>
+
+        <div class="omr-panel">
+          <div class="omr-timer ${mock.secondsLeft <= 600 ? "urgent" : ""}" id="mockTimerDisplay">${formatTime(mock.secondsLeft)}</div>
+          <div style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:8px;">
+            제한시간 1시간 30분 · 답안 표기: <b>${Object.keys(mock.userAns).length} / ${mock.questions.length}</b>
+          </div>
+          ${omrSections}
+          <div style="margin-top:14px; display:flex; flex-direction:column; gap:7px;">
+            <button class="btn btn-success" id="btnSubmitMock" style="justify-content:center; padding:10px;">✅ 답안 제출 및 채점</button>
+            <button class="btn btn-danger" id="btnExitMock" style="justify-content:center;">모의고사 종료</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btnSubmitMock").onclick = () => submitMockExam(false);
+    document.getElementById("btnExitMock").onclick = () => {
+      if (!confirm("진행 중인 모의고사를 종료할까요?")) return;
+      if (mock.timerId) { clearInterval(mock.timerId); mock.timerId = null; }
+      mock.active = false;
+      render();
+    };
+    document.getElementById("mockPrev").onclick = () => { if (mock.currentIdx > 0) { mock.currentIdx--; render(); } };
+    document.getElementById("mockNext").onclick = () => { if (mock.currentIdx < mock.questions.length - 1) { mock.currentIdx++; render(); } };
+  }
+
+  function render() {
+    const isMockOrHistory = (mode === "mock" || mode === "history");
+    document.getElementById("filtersRow").style.display = isMockOrHistory ? "none" : "grid";
+    document.getElementById("btnNavGrid").style.display = isMockOrHistory ? "none" : "inline-flex";
+
+    if (mode === "mock") {
+      document.getElementById("kbdHint").style.display = (mock.active && (!mock.submitted || mock.reviewViewType === "omr")) ? "block" : "none";
+      renderMockView();
+      return;
+    }
+
+    if (mode === "history") {
+      document.getElementById("kbdHint").style.display = (historyReview.selectedId && historyReview.viewType === "omr") ? "block" : "none";
+      renderMockHistoryView();
+      return;
+    }
+
+    if (filtered.length === 0) {
+      quizContainer.innerHTML = `<div class="panel" style="text-align:center; padding:40px 20px; color:var(--muted);">조건에 맞는 문제가 없습니다. 필터를 변경해 보세요.</div>`;
+      return;
+    }
+
+    if (mode === "single") {
+      const q = filtered[currentIdx];
+      quizContainer.innerHTML = renderQuestionCard(q, currentIdx + 1, false) + `
+        <div class="cbt-nav" style="flex-wrap:wrap; gap:8px;">
+          <button class="btn" id="btnPrev" ${currentIdx === 0 ? "disabled" : ""}>← 이전 문제</button>
+          <div style="display:inline-flex; align-items:center; gap:6px;">
+            <input type="number" id="singleJumpInput" min="1" max="${filtered.length}" value="${currentIdx + 1}"
+                   style="width:72px; padding:6px 8px; border:1px solid var(--border); border-radius:8px; text-align:center; font-weight:700; font-size:13px; background:var(--card); color:var(--text);" />
+            <span style="font-size:13px; font-weight:700; color:var(--muted);">/ ${filtered.length}</span>
+            <button class="btn" id="btnSingleJump" style="padding:6px 10px;">이동</button>
+          </div>
+          <button class="btn btn-primary" id="btnNext" ${currentIdx >= filtered.length - 1 ? "disabled" : ""}>다음 문제 →</button>
+        </div>
+      `;
+      document.getElementById("kbdHint").style.display = "block";
+      document.getElementById("btnPrev").onclick = () => {
+        if (currentIdx > 0) {
+          currentIdx--;
+          saveCurrentPosition(filtered[currentIdx] ? filtered[currentIdx].id : null);
+          render();
+          window.scrollTo({top:0, behavior:'smooth'});
+        }
+      };
+      document.getElementById("btnNext").onclick = () => {
+        if (currentIdx < filtered.length - 1) {
+          currentIdx++;
+          saveCurrentPosition(filtered[currentIdx] ? filtered[currentIdx].id : null);
+          render();
+          window.scrollTo({top:0, behavior:'smooth'});
+        }
+      };
+      const jumpSingle = () => {
+        const inp = document.getElementById("singleJumpInput");
+        const target = Math.max(1, Math.min(filtered.length, parseInt(inp.value, 10) || 1));
+        currentIdx = target - 1;
+        saveCurrentPosition(filtered[currentIdx] ? filtered[currentIdx].id : null);
+        render();
+        window.scrollTo({top:0, behavior:'smooth'});
+      };
+      document.getElementById("btnSingleJump").onclick = jumpSingle;
+      document.getElementById("singleJumpInput").onkeydown = (e) => {
+        if (e.key === "Enter") { e.preventDefault(); jumpSingle(); }
+      };
+    } else {
+      document.getElementById("kbdHint").style.display = "none";
+      const totalPages = Math.ceil(filtered.length / LIST_PAGE_SIZE);
+      if (listPage > totalPages) listPage = totalPages;
+      if (listPage < 1) listPage = 1;
+      const start = (listPage - 1) * LIST_PAGE_SIZE;
+      const slice = filtered.slice(start, start + LIST_PAGE_SIZE);
+
+      // 클릭 가능한 페이지 번호 목록 생성 (1 ... 현재-2 ~ 현재+2 ... 마지막)
+      const pageNums = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || Math.abs(p - listPage) <= 2) {
+          pageNums.push(p);
+        } else if (pageNums[pageNums.length - 1] !== "...") {
+          pageNums.push("...");
+        }
+      }
+      const pageButtonsHtml = pageNums.map(p => {
+        if (p === "...") return `<span style="padding:4px 6px; color:var(--muted); font-weight:700;">…</span>`;
+        const isCur = p === listPage;
+        return `<button class="btn ${isCur ? 'btn-primary' : ''}" data-goto-page="${p}" style="min-width:34px; padding:6px 10px; justify-content:center;">${p}</button>`;
+      }).join("");
+
+      const paginationBar = `
+        <div class="pagination" style="flex-wrap:wrap; gap:8px; justify-content:center;">
+          <button class="btn" data-page-prev="1" ${listPage <= 1 ? "disabled" : ""}>← 이전</button>
+          <div style="display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:center;">
+            ${pageButtonsHtml}
+          </div>
+          <button class="btn btn-primary" data-page-next="1" ${listPage >= totalPages ? "disabled" : ""}>다음 →</button>
+          <div style="display:inline-flex; align-items:center; gap:5px; margin-left:6px;">
+            <input type="number" class="page-jump-input" min="1" max="${totalPages}" value="${listPage}"
+                   style="width:64px; padding:6px 8px; border:1px solid var(--border); border-radius:8px; text-align:center; font-weight:700; font-size:13px; background:var(--card); color:var(--text);" />
+            <span style="font-size:12px; font-weight:700; color:var(--muted);">/ ${totalPages}p</span>
+            <button class="btn" data-page-jump="1" style="padding:6px 10px;">이동</button>
+          </div>
+        </div>
+      `;
+
+      let html = paginationBar + slice.map((q, i) => renderQuestionCard(q, start + i + 1, showAllAnsInList)).join("") + paginationBar;
+      quizContainer.innerHTML = html;
+
+      const goToListPage = (targetPage) => {
+        const p = Math.max(1, Math.min(totalPages, targetPage));
+        listPage = p;
+        const firstQ = filtered[(listPage - 1) * LIST_PAGE_SIZE];
+        saveCurrentPosition(firstQ ? firstQ.id : null);
+        render();
+        window.scrollTo({top:0, behavior:'smooth'});
+      };
+      quizContainer.querySelectorAll("[data-page-prev]").forEach(btn => {
+        btn.onclick = () => { if (listPage > 1) goToListPage(listPage - 1); };
+      });
+      quizContainer.querySelectorAll("[data-page-next]").forEach(btn => {
+        btn.onclick = () => { if (listPage < totalPages) goToListPage(listPage + 1); };
+      });
+      quizContainer.querySelectorAll("[data-goto-page]").forEach(btn => {
+        btn.onclick = () => goToListPage(Number(btn.dataset.gotoPage));
+      });
+      quizContainer.querySelectorAll("[data-page-jump]").forEach(btn => {
+        const inp = btn.parentElement.querySelector(".page-jump-input");
+        const jump = () => goToListPage(parseInt(inp.value, 10) || 1);
+        btn.onclick = jump;
+        if (inp) {
+          inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); jump(); } };
+        }
+      });
+    }
+  }
+
+  // Event delegation inside quizContainer
+  quizContainer.addEventListener("click", (e) => {
+    const img = e.target.closest("img.q-img");
+    if (img) {
+      document.getElementById("zoomedImg").src = img.src;
+      document.getElementById("imgModal").classList.add("open");
+      return;
+    }
+
+    const delHistBtn = e.target.closest("[data-delete-history]");
+    if (delHistBtn) {
+      e.stopPropagation();
+      deleteHistoryRecord(delHistBtn.dataset.deleteHistory);
+      return;
+    }
+
+    const openHistEl = e.target.closest("[data-open-history]");
+    if (openHistEl) {
+      openHistoryRecord(openHistEl.dataset.openHistory, openHistEl.dataset.openFilter || "all");
+      return;
+    }
+
+    const reviewOmrCell = e.target.closest("[data-review-omr]");
+    if (reviewOmrCell) {
+      const idx = Number(reviewOmrCell.dataset.reviewOmr);
+      if (mode === "mock" && mock.active && mock.submitted) {
+        mock.currentIdx = idx;
+        render();
+      } else if (mode === "history" && historyReview.selectedId) {
+        historyReview.currentIdx = idx;
+        render();
+      }
+      return;
+    }
+
+    const mockChoice = e.target.closest("[data-mock-choice]");
+    if (mockChoice && mode === "mock" && mock.active && !mock.submitted) {
+      mock.userAns[mock.currentIdx] = Number(mockChoice.dataset.mockChoice);
+      render();
+      return;
+    }
+
+    const omrCell = e.target.closest("[data-omr]");
+    if (omrCell && mode === "mock" && mock.active) {
+      mock.currentIdx = Number(omrCell.dataset.omr);
+      render();
+      return;
+    }
+
+    const choiceBtn = e.target.closest(".choice-btn[data-qid]");
+    if (choiceBtn) {
+      const qid = Number(choiceBtn.dataset.qid);
+      const choice = Number(choiceBtn.dataset.choice);
+      state.answers[qid] = choice;
+      saveCurrentPosition(qid, false);
+      saveState();
+      updateStats();
+      render();
+      return;
+    }
+
+    const bmBtn = e.target.closest("[data-bm]");
+    if (bmBtn) {
+      const qid = Number(bmBtn.dataset.bm);
+      if (state.bookmarks[qid]) delete state.bookmarks[qid];
+      else state.bookmarks[qid] = true;
+      saveState();
+      updateStats();
+      render();
+      return;
+    }
+
+    const peekBtn = e.target.closest("[data-peek]");
+    if (peekBtn) {
+      const qid = Number(peekBtn.dataset.peek);
+      revealedSingle[qid] = !revealedSingle[qid];
+      render();
+      return;
+    }
+  });
+
+  function setActiveModeTab(id) {
+    ["modeSingleBtn", "modeListBtn", "modeMockBtn", "modeHistoryBtn"].forEach(b => {
+      const el = document.getElementById(b);
+      if (el) el.classList.toggle("active", b === id);
+    });
+  }
+
+  document.getElementById("modeSingleBtn").onclick = () => {
+    mode = "single";
+    setActiveModeTab("modeSingleBtn");
+    document.getElementById("btnToggleAllAns").style.display = "none";
+    document.getElementById("btnReshuffle").style.display = (filterSort.value === "SHUFFLE") ? "inline-flex" : "none";
+    saveCurrentPosition(filtered[currentIdx] ? filtered[currentIdx].id : null);
+    updateStats();
+    render();
+  };
+  document.getElementById("modeListBtn").onclick = () => {
+    mode = "list";
+    setActiveModeTab("modeListBtn");
+    document.getElementById("btnToggleAllAns").style.display = "inline-flex";
+    document.getElementById("btnReshuffle").style.display = (filterSort.value === "SHUFFLE") ? "inline-flex" : "none";
+    saveCurrentPosition(filtered[(listPage - 1) * LIST_PAGE_SIZE] ? filtered[(listPage - 1) * LIST_PAGE_SIZE].id : null);
+    updateStats();
+    render();
+  };
+  document.getElementById("modeMockBtn").onclick = () => {
+    mode = "mock";
+    setActiveModeTab("modeMockBtn");
+    document.getElementById("btnToggleAllAns").style.display = "none";
+    document.getElementById("btnReshuffle").style.display = "none";
+    updateStats();
+    render();
+  };
+  document.getElementById("modeHistoryBtn").onclick = () => {
+    mode = "history";
+    historyReview.selectedId = null;
+    setActiveModeTab("modeHistoryBtn");
+    document.getElementById("btnToggleAllAns").style.display = "none";
+    document.getElementById("btnReshuffle").style.display = "none";
+    updateStats();
+    render();
+  };
+
+  document.getElementById("btnToggleAllAns").onclick = () => {
+    showAllAnsInList = !showAllAnsInList;
+    document.getElementById("btnToggleAllAns").textContent = showAllAnsInList ? "🙈 전체 정답/해설 숨기기" : "👁️ 전체 정답/해설 보이기";
+    render();
+  };
+  document.getElementById("btnReshuffle").onclick = () => applyFilters(false);
+
+  function quickFilterStatus(targetStatus) {
+    const wasNonPractice = (mode === "mock" || mode === "history");
+    if (wasNonPractice) {
+      if (mode === "mock" && mock.active && !mock.submitted && !confirm("진행 중인 모의고사를 종료하고 이동할까요?")) return;
+      if (mode === "mock") {
+        if (mock.timerId) { clearInterval(mock.timerId); mock.timerId = null; }
+        mock.active = false;
+      }
+      historyReview.selectedId = null;
+      mode = "single";
+      setActiveModeTab("modeSingleBtn");
+      document.getElementById("btnToggleAllAns").style.display = "none";
+    }
+    filterStatus.value = (!wasNonPractice && filterStatus.value === targetStatus && targetStatus !== "ALL") ? "ALL" : targetStatus;
+    applyFilters(false);
+    saveCurrentPosition(filtered[0] ? filtered[0].id : null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("statBoxAll").onclick = () => quickFilterStatus("ALL");
+  document.getElementById("statBoxSolved").onclick = () => {
+    const unsolvedCnt = DATA.questions.reduce((acc, q) => acc + (state.answers[q.id] ? 0 : 1), 0);
+    const isPracticeMode = (mode !== "mock" && mode !== "history");
+    if (unsolvedCnt === 0) {
+      if (isPracticeMode && filterStatus.value === "UNSOLVED") {
+        quickFilterStatus("ALL");
+      }
+      return;
+    }
+    const willEnableUnsolved = !isPracticeMode || filterStatus.value !== "UNSOLVED";
+    if (willEnableUnsolved) {
+      filterSubject.value = "ALL";
+      filterYear.value = "ALL";
+      filterSearch.value = "";
+    }
+    quickFilterStatus("UNSOLVED");
+  };
+  document.getElementById("statBoxWrong").onclick = () => quickFilterStatus("WRONG");
+  document.getElementById("statBoxBookmark").onclick = () => quickFilterStatus("BOOKMARK");
+
+  [filterSubject, filterYear, filterStatus, filterSort].forEach(el => {
+    el.addEventListener("change", () => {
+      applyFilters(false);
+      saveCurrentPosition(filtered[0] ? filtered[0].id : null);
+    });
+  });
+  let searchTimer = null;
+  filterSearch.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => applyFilters(false), 180);
+  });
+
+  document.getElementById("btnDarkMode").onclick = () => {
+    state.dark = !state.dark;
+    document.body.classList.toggle("dark", state.dark);
+    saveState();
+  };
+
+  document.getElementById("btnBackup").onclick = () => {
+    saveCurrentPosition(null, false);
+    const jsonStr = JSON.stringify(state, null, 2);
+    const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const today = new Date().toISOString().split("T")[0];
+    a.href = url;
+    a.download = `실내건축산업기사_CBT_백업_${today}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    alert("💾 풀이 기록, 북마크, 모의고사 기록, 마지막 위치가 백업 파일(.json)로 저장되었습니다!");
+  };
+
+  document.getElementById("cbtBackupFileInput").onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (!imported || typeof imported !== "object" || (!imported.answers && !imported.bookmarks && !imported.mockHistory)) {
+          throw new Error("형식 불일치");
+        }
+        state.answers = imported.answers || {};
+        state.bookmarks = imported.bookmarks || {};
+        state.mockHistory = normalizeMockHistory(imported.mockHistory);
+        state.dark = !!imported.dark;
+        state.lastPos = (imported.lastPos && typeof imported.lastPos === "object") ? imported.lastPos : null;
+        historyReview.selectedId = null;
+        document.body.classList.toggle("dark", state.dark);
+        saveState();
+        restoreLastPosition();
+        alert("✅ 백업 파일에서 풀이 기록·북마크·모의고사 기록·마지막 위치가 복원되었습니다!");
+      } catch (err) {
+        alert("❌ 올바른 CBT 백업 파일(.json)을 선택해 주세요.");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  };
+
+  document.getElementById("btnReset").onclick = () => {
+    if (confirm("지금까지의 풀이 기록, 북마크, 모의고사 기록을 모두 초기화할까요?")) {
+      if (mock.timerId) { clearInterval(mock.timerId); mock.timerId = null; }
+      mock.active = false;
+      historyReview.selectedId = null;
+      state.answers = {};
+      state.bookmarks = {};
+      state.mockHistory = [];
+      state.lastPos = null;
+      revealedSingle = {};
+      localStorage.removeItem(STORAGE_BACKUP_KEY);
+      saveState();
+      applyFilters(false);
+    }
+  };
+
+  const gridModal = document.getElementById("gridModal");
+  document.getElementById("btnNavGrid").onclick = () => {
+    document.getElementById("gridTotalCount").textContent = filtered.length;
+    const grid = document.getElementById("numGrid");
+    grid.innerHTML = filtered.map((q, idx) => {
+      const a = state.answers[q.id];
+      let cls = "num-cell";
+      if (mode === "single" && idx === currentIdx) cls += " current";
+      if (a) cls += (a === q.answer ? " is-correct" : " is-wrong");
+      if (state.bookmarks[q.id]) cls += " is-bookmarked";
+      return `<div class="${cls}" data-gidx="${idx}">${idx + 1}</div>`;
+    }).join("");
+    gridModal.classList.add("open");
+  };
+  document.getElementById("btnCloseGrid").onclick = () => gridModal.classList.remove("open");
+  gridModal.addEventListener("click", (e) => {
+    if (e.target === gridModal) gridModal.classList.remove("open");
+    const cell = e.target.closest("[data-gidx]");
+    if (cell) {
+      const idx = Number(cell.dataset.gidx);
+      if (mode === "single") currentIdx = idx;
+      else listPage = Math.floor(idx / LIST_PAGE_SIZE) + 1;
+      saveCurrentPosition(filtered[idx] ? filtered[idx].id : null);
+      gridModal.classList.remove("open");
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (document.activeElement && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+    if (gridModal.classList.contains("open")) return;
+
+    if (mode === "mock" && mock.active) {
+      if (!mock.submitted) {
+        if (["1", "2", "3", "4"].includes(e.key)) {
+          mock.userAns[mock.currentIdx] = Number(e.key);
+          render();
+        } else if (e.key === "ArrowRight" && mock.currentIdx < mock.questions.length - 1) {
+          mock.currentIdx++; render();
+        } else if (e.key === "ArrowLeft" && mock.currentIdx > 0) {
+          mock.currentIdx--; render();
+        }
+      } else if (mock.reviewViewType === "omr") {
+        const vis = getVisibleReviewIndices(mock.questions, mock.userAns, mock.reviewFilter);
+        const pos = vis.indexOf(mock.currentIdx);
+        if (e.key === "ArrowRight" && pos >= 0 && pos < vis.length - 1) {
+          mock.currentIdx = vis[pos + 1]; render();
+        } else if (e.key === "ArrowLeft" && pos > 0) {
+          mock.currentIdx = vis[pos - 1]; render();
+        }
+      }
+      return;
+    }
+
+    if (mode === "history" && historyReview.selectedId && historyReview.viewType === "omr") {
+      const rec = state.mockHistory.find(h => h.id === historyReview.selectedId);
+      if (rec) {
+        const qs = resolveRecordQuestions(rec);
+        const vis = getVisibleReviewIndices(qs, rec.userAns || {}, historyReview.filter);
+        const pos = vis.indexOf(historyReview.currentIdx);
+        if (e.key === "ArrowRight" && pos >= 0 && pos < vis.length - 1) {
+          historyReview.currentIdx = vis[pos + 1]; render();
+        } else if (e.key === "ArrowLeft" && pos > 0) {
+          historyReview.currentIdx = vis[pos - 1]; render();
+        }
+      }
+      return;
+    }
+
+    if (mode !== "single" || filtered.length === 0) return;
+    const q = filtered[currentIdx];
+    if (["1", "2", "3", "4"].includes(e.key)) {
+      state.answers[q.id] = Number(e.key);
+      saveCurrentPosition(q.id, false);
+      saveState();
+      updateStats();
+      render();
+    } else if (e.key === "ArrowRight" && currentIdx < filtered.length - 1) {
+      currentIdx++;
+      saveCurrentPosition(filtered[currentIdx] ? filtered[currentIdx].id : null);
+      render(); window.scrollTo({top:0, behavior:'smooth'});
+    } else if (e.key === "ArrowLeft" && currentIdx > 0) {
+      currentIdx--;
+      saveCurrentPosition(filtered[currentIdx] ? filtered[currentIdx].id : null);
+      render(); window.scrollTo({top:0, behavior:'smooth'});
+    } else if (e.key === " ") {
+      e.preventDefault();
+      revealedSingle[q.id] = !revealedSingle[q.id];
+      render();
+    }
+  });
+
+  function saveCurrentPosition(lastQuestionId = null, persistNow = true) {
+    if (mode === "mock" || mode === "history") return;
+    const prevQid = state.lastPos ? state.lastPos.lastQuestionId : null;
+    state.lastPos = {
+      mode: mode,
+      subject: filterSubject.value,
+      year: filterYear.value,
+      status: filterStatus.value,
+      sort: filterSort.value,
+      currentIdx: currentIdx,
+      listPage: listPage,
+      lastQuestionId: lastQuestionId !== null ? lastQuestionId : prevQid
+    };
+    if (persistNow) saveState();
+  }
+
+  function restoreLastPosition() {
+    const lp = state.lastPos;
+    if (lp && typeof lp === "object") {
+      if (lp.subject && Array.from(filterSubject.options).some(o => o.value === lp.subject)) filterSubject.value = lp.subject;
+      if (lp.year && Array.from(filterYear.options).some(o => o.value === lp.year)) filterYear.value = lp.year;
+      if (lp.status && Array.from(filterStatus.options).some(o => o.value === lp.status)) filterStatus.value = lp.status;
+      if (lp.sort && lp.sort !== "SHUFFLE" && Array.from(filterSort.options).some(o => o.value === lp.sort)) filterSort.value = lp.sort;
+
+      if (lp.mode === "list") {
+        mode = "list";
+        setActiveModeTab("modeListBtn");
+        document.getElementById("btnToggleAllAns").style.display = "inline-flex";
+      } else {
+        mode = "single";
+        setActiveModeTab("modeSingleBtn");
+        document.getElementById("btnToggleAllAns").style.display = "none";
+      }
+    }
+
+    applyFilters(true);
+
+    if (lp && filtered.length > 0) {
+      let targetIdx = -1;
+      if (lp.lastQuestionId != null) {
+        targetIdx = filtered.findIndex(q => q.id === lp.lastQuestionId);
+      }
+      if (targetIdx >= 0) {
+        currentIdx = targetIdx;
+        listPage = Math.floor(targetIdx / LIST_PAGE_SIZE) + 1;
+      } else {
+        if (typeof lp.currentIdx === "number") currentIdx = Math.max(0, Math.min(filtered.length - 1, lp.currentIdx));
+        const totalPages = Math.max(1, Math.ceil(filtered.length / LIST_PAGE_SIZE));
+        if (typeof lp.listPage === "number") listPage = Math.max(1, Math.min(totalPages, lp.listPage));
+      }
+      render();
+      if (mode === "list" && lp.lastQuestionId != null) {
+        setTimeout(() => {
+          const card = document.getElementById(`qcard-${lp.lastQuestionId}`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
+      }
+    }
+  }
+
+  restoreLastPosition();
+  syncFromServer(true);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") syncFromServer(false);
+  });
+  setInterval(() => {
+    if (document.visibilityState === "visible") syncFromServer(false);
+  }, 5000);
+})();
+</script>
+</body>
+</html>
